@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ================= Animations ================= */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes floatMedium {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-6deg);
+  }
+}
+
+@keyframes floatFast {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* ================= Global Styles ================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8fafc;
+  color: #1e293b; /* slate-800 */
+}
+
+/* ================= Utilities ================= */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* ================= Inputs ================= */
+.input {
+  @apply py-2 px-3 rounded-xl border border-slate-300 outline-none 
+         focus:ring-1 focus:ring-blue-500 transition-all;
+}
+
+.phone-input {
+  @apply w-full bg-slate-100 rounded-xl border border-slate-200
+         flex items-center px-3 py-2.5
+         transition-all
+         focus-within:ring-2 focus-within:ring-blue-500
+         focus-within:border-transparent;
+}
+
+/* input نفسه */
+.phone-input .PhoneInputInput {
+  @apply bg-transparent outline-none w-full text-slate-800 pl-2;
+}
+
+/* العلم */
+.phone-input .PhoneInputCountry {
+  @apply mr-2;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s forwards;
+}
